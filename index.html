@@ -1,0 +1,437 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Đường học tiếng Nhật</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap">
+<style>
+/* Layout: một cột, thanh mục trên cùng; ô giấy kẻ genkō yōshi cho kana */
+:root{--bg:#f3f6f4;--surface:#fff;--ink:#17233f;--muted:#566079;--line:#9fc2ae;--ai:#223a70;--on-ai:#fff;--shu:#c5361f;--ok:#d5efdf;--no:#fadbd5;
+--ui:'Be Vietnam Pro',system-ui,sans-serif;--jp:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111725;--surface:#1a2234;--ink:#e8ecf5;--muted:#a3adc4;--line:#3d5c50;--ai:#9db4f0;--on-ai:#111725;--shu:#ff7a62;--ok:#1e4a34;--no:#5a2a25;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111725;--surface:#1a2234;--ink:#e8ecf5;--muted:#a3adc4;--line:#3d5c50;--ai:#9db4f0;--on-ai:#111725;--shu:#ff7a62;--ok:#1e4a34;--no:#5a2a25;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--ui)}
+[lang=ja]{font-family:var(--jp)}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font:900 1.7rem/1.3 var(--jp);color:var(--ai)}h1 span{display:block;font:500 .9rem var(--ui);color:var(--muted)}
+h2{font-size:1.35rem;margin:24px 0 4px;text-wrap:balance}h3{font-size:1.05rem;margin:20px 0 8px}
+a{color:var(--ai)}.lead,.muted{color:var(--muted)}.muted{font-size:.87rem}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px;border-bottom:2px solid var(--ai);padding-bottom:8px}
+nav a{text-decoration:none;padding:5px 11px;border-radius:4px;font-weight:500}
+nav a[aria-current]{background:var(--ai);color:var(--on-ai)}
+button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:7px 14px;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+button.go,button[aria-pressed=true]{background:var(--ai);color:var(--on-ai);border-color:var(--ai)}
+button.ok{background:var(--ok)}button.no{background:var(--no)}
+button.link{border:0;background:none;padding:0;color:var(--ai);text-decoration:underline}
+.spk{font:500 .8rem var(--ui);padding:2px 10px}
+.seg,#levels,.row,.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.opts.col{flex-direction:column}.opts.col button{text-align:left}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;margin:12px 0;min-width:0}.panel h3{margin-top:0}
+.quiz{display:flex;gap:20px;flex-wrap:wrap;align-items:center}.quiz p{margin:0}
+.big{font-size:3.6rem;line-height:1.3;font-weight:900}.sent{font-size:1.35rem;margin:8px 0}
+.genko{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:460px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.yoon .genko{grid-template-columns:repeat(3,minmax(0,1fr));max-width:300px}
+.cell{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;min-height:64px}
+.cell b{font-size:1.6rem;font-weight:500}.cell small{color:var(--muted)}.cell:hover{background:var(--ok)}.cell.empty,.cell.empty:hover{background:transparent}
+.path{list-style:none;padding:0}.path li{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:12px;position:relative}
+.lvl{font:900 1.6rem var(--jp);color:var(--ai);min-width:2.2em}.path .body{flex:1;min-width:0}.path h3{margin:0}.path p{margin:4px 0}
+.bar{height:6px;background:var(--bg);border:1px solid var(--line);margin-top:8px}.bar i{display:block;height:100%;background:var(--ai)}
+.hanko{position:absolute;right:14px;top:10px;width:52px;height:52px;border:3px solid var(--shu);color:var(--shu);border-radius:50%;display:grid;place-items:center;font-weight:900;transform:rotate(-12deg)}
+.face{width:100%;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid var(--ai);padding:20px}
+.face p{margin:0}.front{font:900 3rem/1.3 var(--jp)}.front.k{font-size:5.5rem}.read{font-size:1.3rem}.mean{font-size:1.2rem;font-weight:700}
+.row{justify-content:center}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:6px 8px}.jp{font-size:1.15rem;white-space:nowrap}
+.ex,.passage{font-size:1.15rem;line-height:2}.score{font-size:2.6rem;font-weight:700;margin:8px 0}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.days button{padding:8px 0}.days button[aria-pressed=true]{background:var(--ai);color:var(--on-ai)}
+summary{cursor:pointer;margin-top:12px}
+</style>
+<div class="wrap">
+<header><h1 lang="ja">日本語の道<span lang="vi">Học tiếng Nhật N5 theo ngày</span></h1><nav id="nav" aria-label="Mục"></nav></header>
+<main id="main"></main>
+</div>
+<script>
+const LV=['N5'];
+// từ|cách đọc|nghĩa
+const VOCAB={
+N5:`私|わたし|tôi
+先生|せんせい|thầy cô giáo
+学生|がくせい|học sinh, sinh viên
+友達|ともだち|bạn bè
+家族|かぞく|gia đình
+学校|がっこう|trường học
+会社|かいしゃ|công ty
+家|いえ|nhà
+駅|えき|nhà ga
+本|ほん|sách
+水|みず|nước
+ご飯|ごはん|cơm, bữa ăn
+お茶|おちゃ|trà
+電車|でんしゃ|tàu điện
+時間|じかん|thời gian
+今日|きょう|hôm nay
+明日|あした|ngày mai
+昨日|きのう|hôm qua
+毎朝|まいあさ|mỗi sáng
+食べる|たべる|ăn
+飲む|のむ|uống
+行く|いく|đi
+来る|くる|đến
+帰る|かえる|trở về
+見る|みる|xem, nhìn
+聞く|きく|nghe, hỏi
+読む|よむ|đọc
+書く|かく|viết
+話す|はなす|nói chuyện
+買う|かう|mua
+起きる|おきる|thức dậy
+寝る|ねる|ngủ
+大きい|おおきい|to, lớn
+小さい|ちいさい|nhỏ
+新しい|あたらしい|mới
+古い|ふるい|cũ
+高い|たかい|cao, đắt
+安い|やすい|rẻ
+元気|げんき|khỏe mạnh
+静か|しずか|yên tĩnh`};
+// chữ|âm Hán Việt|cách đọc|nghĩa|ví dụ
+const KANJI={
+N5:`一|Nhất|いち・ひと|một|一人（ひとり）
+二|Nhị|に・ふた|hai|二月（にがつ）
+三|Tam|さん・み|ba|三日（みっか）
+十|Thập|じゅう・とお|mười|十円（じゅうえん）
+百|Bách|ひゃく|trăm|百人（ひゃくにん）
+千|Thiên|せん・ち|nghìn|千円（せんえん）
+日|Nhật|にち・ひ|ngày, mặt trời|日曜日（にちようび）
+月|Nguyệt|げつ・つき|tháng, mặt trăng|今月（こんげつ）
+火|Hỏa|か・ひ|lửa|火曜日（かようび）
+水|Thủy|すい・みず|nước|水曜日（すいようび）
+木|Mộc|もく・き|cây|木曜日（もくようび）
+金|Kim|きん・かね|vàng, tiền|お金（おかね）
+土|Thổ|ど・つち|đất|土曜日（どようび）
+人|Nhân|じん・ひと|người|日本人（にほんじん）
+子|Tử|し・こ|con|子供（こども）
+女|Nữ|じょ・おんな|nữ|女性（じょせい）
+男|Nam|だん・おとこ|nam|男性（だんせい）
+山|Sơn|さん・やま|núi|富士山（ふじさん）
+川|Xuyên|せん・かわ|sông|川口（かわぐち）
+大|Đại|だい・おお|lớn|大学（だいがく）
+小|Tiểu|しょう・ちい|nhỏ|小学校（しょうがっこう）
+中|Trung|ちゅう・なか|giữa, trong|中国（ちゅうごく）
+上|Thượng|じょう・うえ|trên|上手（じょうず）
+下|Hạ|か・した|dưới|地下鉄（ちかてつ）
+学|Học|がく・まな|học|学生（がくせい）
+先|Tiên|せん・さき|trước|先生（せんせい）
+行|Hành|こう・い|đi|旅行（りょこう）
+食|Thực|しょく・た|ăn|食事（しょくじ）
+見|Kiến|けん・み|nhìn|意見（いけん）
+話|Thoại|わ・はな|nói|電話（でんわ）`};
+// mẫu~giải thích~ví dụ~dịch~câu điền~đáp án~sai1~sai2~sai3
+const GRAMMAR={
+N5:`N は N です~Câu khẳng định danh từ: "N là N". は đọc là "wa".~私は学生です。~Tôi là sinh viên.~私＿学生です。~は~を~に~で
+N を V ます~を đánh dấu tân ngữ của hành động.~毎朝パンを食べます。~Mỗi sáng tôi ăn bánh mì.~水＿飲みます。~を~に~へ~が
+N（địa điểm）で V~で chỉ nơi diễn ra hành động.~図書館で勉強します。~Tôi học ở thư viện.~レストラン＿昼ご飯を食べます。~で~に~を~と
+N（thời gian）に V~に chỉ thời điểm cụ thể.~七時に起きます。~Tôi dậy lúc 7 giờ.~九時＿寝ます。~に~を~へ~が
+N が あります／います~"Có": あります cho đồ vật, います cho người và con vật.~公園に犬がいます。~Trong công viên có con chó.~机の上に本が＿。~あります~います~します~いきます
+V ましょう~Rủ rê: "cùng làm… nhé".~一緒に帰りましょう。~Cùng về nhé.~ちょっと休み＿。~ましょう~てください~ている~ないで
+V たいです~Diễn tả mong muốn của người nói.~日本へ行きたいです。~Tôi muốn đi Nhật.~新しい靴を買い＿です。~たい~ほしい~ます~ない
+V てください~Yêu cầu lịch sự: "hãy…".~ここに名前を書いてください。~Hãy viết tên vào đây.~もう一度＿ください。~言って~言う~言い~言った`};
+// tiêu đề, đoạn, dịch, câu hỏi, lựa chọn (đáp án đứng đầu)
+const READ={
+N5:[['わたしの一日','わたしは毎朝六時に起きます。パンを食べて、コーヒーを飲みます。八時に電車で会社へ行きます。夜はうちで本を読みます。','Tôi dậy lúc 6 giờ mỗi sáng. Tôi ăn bánh mì và uống cà phê. 8 giờ đi tàu điện đến công ty. Buổi tối đọc sách ở nhà.','この人は何で会社へ行きますか。',['電車','バス','自転車','車']]]};
+const MORE_V=`
+わたしたち=chúng tôi;あなた=bạn, anh/chị;あの人|あのひと=người kia;皆さん|みなさん=mọi người;誰|だれ=ai;人|ひと=người;男の人|おとこのひと=người đàn ông;女の人|おんなのひと=người phụ nữ;男の子|おとこのこ=bé trai;女の子|おんなのこ=bé gái;子供|こども=trẻ con;大人|おとな=người lớn;父|ちち=bố (mình);母|はは=mẹ (mình);お父さん|おとうさん=bố;お母さん|おかあさん=mẹ;兄|あに=anh trai (mình);姉|あね=chị gái (mình);お兄さん|おにいさん=anh trai;お姉さん|おねえさん=chị gái;弟|おとうと=em trai;妹|いもうと=em gái;兄弟|きょうだい=anh chị em;両親|りょうしん=bố mẹ;おじいさん=ông;おばあさん=bà;おじさん=chú, bác;おばさん=cô, dì;奥さん|おくさん=vợ (người khác);主人|しゅじん=chồng (mình);医者|いしゃ=bác sĩ;会社員|かいしゃいん=nhân viên công ty;留学生|りゅうがくせい=du học sinh;お巡りさん|おまわりさん=cảnh sát;外国人|がいこくじん=người nước ngoài
+体|からだ=cơ thể;頭|あたま=đầu;顔|かお=mặt;目|め=mắt;耳|みみ=tai;鼻|はな=mũi;口|くち=miệng;歯|は=răng;手|て=tay;足|あし=chân;お腹|おなか=bụng;背|せ=chiều cao, lưng;声|こえ=giọng nói;病気|びょうき=bệnh;風邪|かぜ=cảm;薬|くすり=thuốc
+一つ|ひとつ=một cái;二つ|ふたつ=hai cái;三つ|みっつ=ba cái;四つ|よっつ=bốn cái;五つ|いつつ=năm cái;六つ|むっつ=sáu cái;七つ|ななつ=bảy cái;八つ|やっつ=tám cái;九つ|ここのつ=chín cái;十|とお=mười cái;一人|ひとり=một người;二人|ふたり=hai người;二十歳|はたち=20 tuổi;零|れい=số không;万|まん=mười nghìn;いくつ=mấy cái, bao nhiêu tuổi;いくら=bao nhiêu tiền;半分|はんぶん=một nửa;全部|ぜんぶ=toàn bộ;番号|ばんごう=số hiệu
+今|いま=bây giờ;朝|あさ=buổi sáng;昼|ひる=buổi trưa;晩|ばん=buổi tối;夜|よる=ban đêm;夕方|ゆうがた=chiều tối;午前|ごぜん=buổi sáng (AM);午後|ごご=buổi chiều (PM);今朝|けさ=sáng nay;今晩|こんばん=tối nay;毎日|まいにち=mỗi ngày;毎晩|まいばん=mỗi tối;毎週|まいしゅう=mỗi tuần;毎月|まいつき=mỗi tháng;毎年|まいとし=mỗi năm;おととい=hôm kia;あさって=ngày kia;週|しゅう=tuần;今週|こんしゅう=tuần này;来週|らいしゅう=tuần sau;先週|せんしゅう=tuần trước;今月|こんげつ=tháng này;来月|らいげつ=tháng sau;先月|せんげつ=tháng trước;今年|ことし=năm nay;来年|らいねん=năm sau;去年|きょねん=năm ngoái;誕生日|たんじょうび=sinh nhật;休み|やすみ=ngày nghỉ;夏休み|なつやすみ=nghỉ hè;春|はる=mùa xuân;夏|なつ=mùa hè;秋|あき=mùa thu;冬|ふゆ=mùa đông;月曜日|げつようび=thứ hai;火曜日|かようび=thứ ba;水曜日|すいようび=thứ tư;木曜日|もくようび=thứ năm;金曜日|きんようび=thứ sáu;土曜日|どようび=thứ bảy;日曜日|にちようび=chủ nhật;いつ=khi nào;先|さき=trước;後|あと=sau
+ここ=chỗ này;そこ=chỗ đó;あそこ=chỗ kia;どこ=ở đâu;こちら=phía này;どちら=phía nào;上|うえ=trên;下|した=dưới;中|なか=trong;外|そと=ngoài;前|まえ=trước;後ろ|うしろ=sau;右|みぎ=phải;左|ひだり=trái;隣|となり=bên cạnh;そば=gần, cạnh;横|よこ=bên hông;向こう|むこう=phía bên kia;東|ひがし=đông;西|にし=tây;南|みなみ=nam;北|きた=bắc;近く|ちかく=gần đây
+部屋|へや=phòng;台所|だいどころ=bếp;お手洗い|おてあらい=nhà vệ sinh;風呂|ふろ=bồn tắm;玄関|げんかん=sảnh vào nhà;庭|にわ=sân vườn;廊下|ろうか=hành lang;階段|かいだん=cầu thang;戸|と=cửa kéo;門|もん=cổng;窓|まど=cửa sổ;机|つくえ=bàn học;椅子|いす=ghế;本棚|ほんだな=giá sách;冷蔵庫|れいぞうこ=tủ lạnh;電気|でんき=điện, đèn;電話|でんわ=điện thoại;時計|とけい=đồng hồ;鏡|かがみ=gương;花瓶|かびん=lọ hoa;石けん|せっけん=xà phòng;箱|はこ=hộp;かぎ=chìa khóa;テレビ=tivi;ラジオ=radio;ベッド=giường;テーブル=bàn ăn;ドア=cửa;ストーブ=lò sưởi;シャワー=vòi sen;アパート=căn hộ cho thuê;エレベーター=thang máy
+町|まち=thị trấn;村|むら=làng;国|くに=đất nước;店|みせ=cửa hàng;八百屋|やおや=cửa hàng rau;喫茶店|きっさてん=quán cà phê;食堂|しょくどう=nhà ăn;銀行|ぎんこう=ngân hàng;郵便局|ゆうびんきょく=bưu điện;病院|びょういん=bệnh viện;図書館|としょかん=thư viện;映画館|えいがかん=rạp phim;公園|こうえん=công viên;交番|こうばん=đồn cảnh sát;大使館|たいしかん=đại sứ quán;建物|たてもの=tòa nhà;教室|きょうしつ=lớp học;大学|だいがく=đại học;道|みち=đường;橋|はし=cầu;交差点|こうさてん=ngã tư;角|かど=góc đường;デパート=trung tâm thương mại;ホテル=khách sạn;レストラン=nhà hàng;プール=bể bơi;トイレ=nhà vệ sinh
+車|くるま=ô tô;自動車|じどうしゃ=xe hơi;自転車|じてんしゃ=xe đạp;地下鉄|ちかてつ=tàu điện ngầm;飛行機|ひこうき=máy bay;切符|きっぷ=vé;旅行|りょこう=du lịch;バス=xe buýt;タクシー=taxi
+食べ物|たべもの=đồ ăn;飲み物|のみもの=đồ uống;朝ご飯|あさごはん=bữa sáng;昼ご飯|ひるごはん=bữa trưa;晩ご飯|ばんごはん=bữa tối;米|こめ=gạo;肉|にく=thịt;牛肉|ぎゅうにく=thịt bò;豚肉|ぶたにく=thịt lợn;鳥肉|とりにく=thịt gà;魚|さかな=cá;卵|たまご=trứng;野菜|やさい=rau;果物|くだもの=hoa quả;牛乳|ぎゅうにゅう=sữa bò;紅茶|こうちゃ=trà đen;お酒|おさけ=rượu;塩|しお=muối;砂糖|さとう=đường (ăn);しょうゆ=nước tương;お菓子|おかし=bánh kẹo;料理|りょうり=món ăn, nấu ăn;お弁当|おべんとう=cơm hộp;パン=bánh mì;コーヒー=cà phê;バター=bơ;カレー=cà ri;はし=đũa;茶わん|ちゃわん=bát;皿|さら=đĩa;コップ=cốc thủy tinh;カップ=tách;スプーン=thìa;フォーク=nĩa;ナイフ=dao
+服|ふく=quần áo;洋服|ようふく=đồ Tây;上着|うわぎ=áo khoác;背広|せびろ=com-lê;靴|くつ=giày;靴下|くつした=tất;帽子|ぼうし=mũ;眼鏡|めがね=kính;傘|かさ=ô;財布|さいふ=ví;かばん=cặp, túi;シャツ=áo sơ mi;ズボン=quần;スカート=váy;セーター=áo len;コート=áo choàng;ネクタイ=cà vạt;ポケット=túi áo;ハンカチ=khăn tay
+勉強|べんきょう=việc học;授業|じゅぎょう=giờ học;宿題|しゅくだい=bài tập về nhà;試験|しけん=kỳ thi;問題|もんだい=câu hỏi, vấn đề;質問|しつもん=câu hỏi;作文|さくぶん=bài văn;練習|れんしゅう=luyện tập;意味|いみ=ý nghĩa;言葉|ことば=từ ngữ;漢字|かんじ=chữ Hán;平仮名|ひらがな=chữ hiragana;片仮名|かたかな=chữ katakana;英語|えいご=tiếng Anh;日本語|にほんご=tiếng Nhật;辞書|じしょ=từ điển;字引|じびき=tự điển;雑誌|ざっし=tạp chí;新聞|しんぶん=báo;手紙|てがみ=thư;紙|かみ=giấy;鉛筆|えんぴつ=bút chì;万年筆|まんねんひつ=bút máy;封筒|ふうとう=phong bì;葉書|はがき=bưu thiếp;切手|きって=tem;ノート=vở;ペン=bút;ボールペン=bút bi;ページ=trang;クラス=lớp;テスト=bài kiểm tra
+仕事|しごと=công việc;お金|おかね=tiền;買い物|かいもの=mua sắm;散歩|さんぽ=đi dạo;洗濯|せんたく=giặt giũ;掃除|そうじ=dọn dẹp;結婚|けっこん=kết hôn;映画|えいが=phim;音楽|おんがく=âm nhạc;歌|うた=bài hát;絵|え=tranh;写真|しゃしん=ảnh;話|はなし=câu chuyện;名前|なまえ=tên;カメラ=máy ảnh;ギター=đàn ghi-ta;スポーツ=thể thao;パーティー=tiệc;ニュース=tin tức;フィルム=phim chụp;レコード=đĩa nhạc
+天気|てんき=thời tiết;雨|あめ=mưa;雪|ゆき=tuyết;風|かぜ=gió;晴れ|はれ=trời nắng;曇り|くもり=trời âm u;空|そら=bầu trời;山|やま=núi;川|かわ=sông;海|うみ=biển;池|いけ=ao;木|き=cây;花|はな=hoa;動物|どうぶつ=động vật;犬|いぬ=chó;猫|ねこ=mèo;鳥|とり=chim
+色|いろ=màu sắc;赤い|あかい=đỏ;青い|あおい=xanh;白い|しろい=trắng;黒い|くろい=đen;黄色い|きいろい=vàng;緑|みどり=xanh lá;茶色|ちゃいろ=nâu
+低い|ひくい=thấp;長い|ながい=dài;短い|みじかい=ngắn;広い|ひろい=rộng;狭い|せまい=hẹp;太い|ふとい=to, mập;細い|ほそい=mảnh;厚い|あつい=dày;薄い|うすい=mỏng;重い|おもい=nặng;軽い|かるい=nhẹ;多い|おおい=nhiều;少ない|すくない=ít;近い|ちかい=gần;遠い|とおい=xa;早い|はやい=sớm;速い|はやい=nhanh;遅い|おそい=muộn, chậm;暑い|あつい=nóng (trời);寒い|さむい=lạnh (trời);熱い|あつい=nóng (vật);冷たい|つめたい=lạnh (vật);暖かい|あたたかい=ấm áp;涼しい|すずしい=mát mẻ;いい=tốt;悪い|わるい=xấu;明るい|あかるい=sáng;暗い|くらい=tối;難しい|むずかしい=khó;易しい|やさしい=dễ;面白い|おもしろい=thú vị;つまらない=chán;楽しい|たのしい=vui;忙しい|いそがしい=bận;痛い|いたい=đau;危ない|あぶない=nguy hiểm;若い|わかい=trẻ;強い|つよい=mạnh;弱い|よわい=yếu;甘い|あまい=ngọt;辛い|からい=cay;おいしい=ngon;まずい=dở;汚い|きたない=bẩn;かわいい=dễ thương;うるさい=ồn ào;欲しい|ほしい=muốn có;丸い|まるい=tròn
+きれい=đẹp, sạch;賑やか|にぎやか=nhộn nhịp;有名|ゆうめい=nổi tiếng;親切|しんせつ=tốt bụng;便利|べんり=tiện lợi;好き|すき=thích;嫌い|きらい=ghét;大好き|だいすき=rất thích;上手|じょうず=giỏi;下手|へた=kém;暇|ひま=rảnh;丈夫|じょうぶ=bền, khỏe;大切|たいせつ=quan trọng;大変|たいへん=vất vả;大丈夫|だいじょうぶ=ổn, không sao;立派|りっぱ=tuyệt vời;いや=khó chịu;結構|けっこう=được rồi, khá;色々|いろいろ=nhiều loại;同じ|おなじ=giống nhau
+会う|あう=gặp;開く|あく=mở (tự động từ);開ける|あける=mở (cái gì);閉まる|しまる=đóng (tự động từ);閉める|しめる=đóng (cái gì);上げる|あげる=nâng lên, cho;遊ぶ|あそぶ=chơi;浴びる|あびる=tắm (vòi sen);洗う|あらう=rửa, giặt;ある=có (đồ vật);いる=có (người, vật sống);歩く|あるく=đi bộ;言う|いう=nói;要る|いる=cần;入れる|いれる=cho vào;歌う|うたう=hát;生まれる|うまれる=được sinh ra;売る|うる=bán;置く|おく=đặt;教える|おしえる=dạy, chỉ;押す|おす=ấn, đẩy;覚える|おぼえる=ghi nhớ;泳ぐ|およぐ=bơi;降りる|おりる=xuống (xe);終わる|おわる=kết thúc;返す|かえす=trả lại;かかる=tốn (thời gian, tiền);かける=gọi (điện), đeo (kính);貸す|かす=cho mượn;借りる|かりる=mượn;消える|きえる=tắt (đèn);消す|けす=tắt, xóa;切る|きる=cắt;着る|きる=mặc;曇る|くもる=trở trời âm u;答える|こたえる=trả lời;困る|こまる=gặp khó khăn;咲く|さく=nở (hoa);差す|さす=giương (ô);死ぬ|しぬ=chết;閉じる|とじる=khép lại;締める|しめる=thắt (cà vạt);知る|しる=biết;吸う|すう=hút, hít;住む|すむ=sống, ở;する=làm;座る|すわる=ngồi;立つ|たつ=đứng;頼む|たのむ=nhờ vả;違う|ちがう=khác, sai;使う|つかう=dùng;疲れる|つかれる=mệt;着く|つく=đến nơi;つける=bật;作る|つくる=làm ra, nấu;勤める|つとめる=làm việc cho;出かける|でかける=đi ra ngoài;出る|でる=ra khỏi;出す|だす=lấy ra, nộp;飛ぶ|とぶ=bay;止まる|とまる=dừng lại;取る|とる=lấy;撮る|とる=chụp (ảnh);鳴く|なく=kêu (động vật);無くす|なくす=làm mất;習う|ならう=học (từ ai);並ぶ|ならぶ=xếp hàng;並べる|ならべる=bày, xếp;なる=trở thành;脱ぐ|ぬぐ=cởi;登る|のぼる=leo;乗る|のる=lên (xe);入る|はいる=đi vào;履く|はく=mang (giày, quần);始まる|はじまる=bắt đầu;走る|はしる=chạy;働く|はたらく=làm việc;貼る|はる=dán;晴れる|はれる=trời quang;引く|ひく=kéo, tra (từ điển);弾く|ひく=chơi (đàn);吹く|ふく=thổi;降る|ふる=rơi (mưa, tuyết);曲がる|まがる=rẽ;待つ|まつ=chờ;磨く|みがく=đánh (răng), chùi;見せる|みせる=cho xem;持つ|もつ=cầm, có;休む|やすむ=nghỉ;やる=làm, cho;呼ぶ|よぶ=gọi;分かる|わかる=hiểu;忘れる|わすれる=quên;渡す|わたす=trao;渡る|わたる=băng qua;勉強する|べんきょうする=học
+いつも=luôn luôn;時々|ときどき=thỉnh thoảng;よく=thường, kỹ;あまり=không… lắm;全然|ぜんぜん=hoàn toàn không;とても=rất;少し|すこし=một chút;ちょっと=một lát;たくさん=nhiều;もっと=hơn nữa;一番|いちばん=nhất;もう=đã, nữa;まだ=chưa, vẫn;また=lại;すぐ=ngay;ゆっくり=chậm rãi;だんだん=dần dần;一緒に|いっしょに=cùng nhau;たぶん=có lẽ;ちょうど=vừa đúng;本当に|ほんとうに=thật sự;まっすぐ=thẳng;初めて|はじめて=lần đầu;どう=thế nào;どうして=tại sao;なぜ=vì sao;何|なに=cái gì;そして=và;それから=sau đó;しかし=tuy nhiên;でも=nhưng;だから=vì vậy;では=vậy thì
+おはよう=chào buổi sáng;こんにちは=xin chào;こんばんは=chào buổi tối;おやすみなさい=chúc ngủ ngon;さようなら=tạm biệt;ありがとう=cảm ơn;すみません=xin lỗi, làm phiền;ごめんなさい=xin lỗi;お願いします|おねがいします=nhờ bạn;いただきます=câu nói trước khi ăn;ごちそうさま=cảm ơn vì bữa ăn;いってきます=tôi đi đây;いってらっしゃい=đi nhé;ただいま=tôi về rồi;お帰りなさい|おかえりなさい=bạn về rồi à;はじめまして=rất hân hạnh (lần đầu gặp);どうぞ=xin mời;どういたしまして=không có chi;失礼します|しつれいします=xin phép;もしもし=a lô
+一日|ついたち=ngày mùng 1;二日|ふつか=ngày 2;三日|みっか=ngày 3;四日|よっか=ngày 4;五日|いつか=ngày 5;六日|むいか=ngày 6;七日|なのか=ngày 7;八日|ようか=ngày 8;九日|ここのか=ngày 9;十日|とおか=ngày 10;二十日|はつか=ngày 20;一月|いちがつ=tháng một;四月|しがつ=tháng tư;七月|しちがつ=tháng bảy;九月|くがつ=tháng chín;一時間|いちじかん=một tiếng;一週間|いっしゅうかん=một tuần;一か月|いっかげつ=một tháng;何時|なんじ=mấy giờ;何曜日|なんようび=thứ mấy;今度|こんど=lần tới;最初|さいしょ=đầu tiên;最後|さいご=cuối cùng
+円|えん=đồng yên;歳|さい=tuổi;枚|まい=tờ, tấm (đếm vật mỏng);台|だい=chiếc (đếm máy, xe);本|ほん=cây, chai (đếm vật dài);冊|さつ=quyển;匹|ひき=con (động vật nhỏ);杯|はい=cốc, bát;階|かい=tầng;回|かい=lần;個|こ=cái (vật nhỏ);番|ばん=thứ, số;度|ど=độ, lần;人|にん=người (đếm);グラム=gam;キロ=kilo;メートル=mét
+アメリカ=nước Mỹ;エアコン=điều hòa;コンビニ=cửa hàng tiện lợi;スーパー=siêu thị;パソコン=máy tính;スマホ=điện thoại thông minh;カレンダー=lịch;テープ=băng dính;マッチ=que diêm;ワイシャツ=áo sơ mi trắng;スリッパ=dép đi trong nhà;サンドイッチ=bánh sandwich;ジュース=nước ép;ビール=bia;ワイン=rượu vang;アイスクリーム=kem;ケーキ=bánh ngọt;サラダ=sa lát;ラーメン=mì ramen;チョコレート=sô-cô-la
+お皿|おさら=cái đĩa;お風呂|おふろ=bồn tắm;灰皿|はいざら=gạt tàn;水泳|すいえい=bơi lội;家内|かない=vợ (mình);方|かた=vị (lịch sự);自分|じぶん=bản thân;生徒|せいと=học sinh;病人|びょうにん=người bệnh;店員|てんいん=nhân viên cửa hàng;駅員|えきいん=nhân viên nhà ga;会議|かいぎ=cuộc họp;会議室|かいぎしつ=phòng họp;事務所|じむしょ=văn phòng;受付|うけつけ=quầy lễ tân;入口|いりぐち=lối vào;出口|でぐち=lối ra;所|ところ=nơi chốn;辺|へん=vùng quanh;次|つぎ=tiếp theo;他|ほか=cái khác;物|もの=đồ vật;事|こと=sự việc;荷物|にもつ=hành lý;お土産|おみやげ=quà lưu niệm;地図|ちず=bản đồ;信号|しんごう=đèn giao thông;空港|くうこう=sân bay
+出発する|しゅっぱつする=xuất phát;料理する|りょうりする=nấu ăn;洗濯する|せんたくする=giặt;掃除する|そうじする=dọn vệ sinh;散歩する|さんぽする=đi dạo;電話する|でんわする=gọi điện;結婚する|けっこんする=kết hôn;練習する|れんしゅうする=luyện tập;質問する|しつもんする=đặt câu hỏi;買い物する|かいものする=đi mua sắm;コピーする=sao chụp
+どれ=cái nào;どの=… nào;どんな=như thế nào;どなた=vị nào;こう=như thế này;そう=như thế;こんな=như này;そんな=như đó;はい=vâng;いいえ=không;ええ=ừ, vâng;さあ=nào;ずつ=mỗi… một;ぐらい=khoảng;だけ=chỉ;ごろ=khoảng (thời điểm);など=vân vân;中|じゅう=suốt cả;すぎ=quá, hơn;たち=(số nhiều chỉ người)`;
+const MORE_K=`四|Tứ|し・よん|bốn|四月（しがつ）
+五|Ngũ|ご・いつ|năm|五分（ごふん）
+六|Lục|ろく・む|sáu|六時（ろくじ）
+七|Thất|しち・なな|bảy|七月（しちがつ）
+八|Bát|はち・や|tám|八百（はっぴゃく）
+九|Cửu|きゅう・ここの|chín|九時（くじ）
+万|Vạn|まん・ばん|mười nghìn|一万（いちまん）
+円|Viên|えん・まる|yên, tròn|百円（ひゃくえん）
+年|Niên|ねん・とし|năm|来年（らいねん）
+時|Thời|じ・とき|giờ|時間（じかん）
+分|Phân|ぶん・わ|phút, chia|半分（はんぶん）
+間|Gian|かん・あいだ|khoảng|一週間（いっしゅうかん）
+週|Chu|しゅう|tuần|毎週（まいしゅう）
+毎|Mỗi|まい|mỗi|毎日（まいにち）
+今|Kim|こん・いま|bây giờ|今日（きょう）
+何|Hà|なに・なん|cái gì|何人（なんにん）
+半|Bán|はん・なか|một nửa|半年（はんとし）
+午|Ngọ|ご|trưa|午前（ごぜん）
+前|Tiền|ぜん・まえ|trước|名前（なまえ）
+後|Hậu|ご・あと|sau|午後（ごご）
+左|Tả|さ・ひだり|trái|左手（ひだりて）
+右|Hữu|う・みぎ|phải|右手（みぎて）
+東|Đông|とう・ひがし|đông|東京（とうきょう）
+西|Tây|せい・にし|tây|西口（にしぐち）
+南|Nam|なん・みなみ|nam|南口（みなみぐち）
+北|Bắc|ほく・きた|bắc|北口（きたぐち）
+外|Ngoại|がい・そと|ngoài|外国（がいこく）
+父|Phụ|ふ・ちち|cha|父親（ちちおや）
+母|Mẫu|ぼ・はは|mẹ|母親（ははおや）
+友|Hữu|ゆう・とも|bạn|友人（ゆうじん）
+生|Sinh|せい・い・う|sống, sinh|先生（せんせい）
+校|Hiệu|こう|trường|学校（がっこう）
+本|Bản|ほん・もと|sách, gốc|日本（にほん）
+語|Ngữ|ご・かた|ngôn ngữ|英語（えいご）
+読|Độc|どく・よ|đọc|読書（どくしょ）
+書|Thư|しょ・か|viết|辞書（じしょ）
+聞|Văn|ぶん・き|nghe|新聞（しんぶん）
+言|Ngôn|げん・い|nói|言葉（ことば）
+来|Lai|らい・く|đến|来週（らいしゅう）
+出|Xuất|しゅつ・で・だ|ra|出口（でぐち）
+入|Nhập|にゅう・はい・い|vào|入口（いりぐち）
+休|Hưu|きゅう・やす|nghỉ|休日（きゅうじつ）
+飲|Ẩm|いん・の|uống|飲食（いんしょく）
+買|Mãi|ばい・か|mua|買い物（かいもの）
+立|Lập|りつ・た|đứng|国立（こくりつ）
+会|Hội|かい・あ|gặp|会社（かいしゃ）
+高|Cao|こう・たか|cao, đắt|高校（こうこう）
+安|An|あん・やす|yên, rẻ|安心（あんしん）
+新|Tân|しん・あたら|mới|新聞（しんぶん）
+古|Cổ|こ・ふる|cũ|中古（ちゅうこ）
+長|Trường|ちょう・なが|dài|社長（しゃちょう）
+多|Đa|た・おお|nhiều|多分（たぶん）
+少|Thiểu|しょう・すく・すこ|ít|少年（しょうねん）
+白|Bạch|はく・しろ|trắng|白紙（はくし）
+天|Thiên|てん・あま|trời|天気（てんき）
+気|Khí|き|khí|元気（げんき）
+雨|Vũ|う・あめ|mưa|大雨（おおあめ）
+空|Không|くう・そら|trời, trống|空港（くうこう）
+花|Hoa|か・はな|hoa|花火（はなび）
+魚|Ngư|ぎょ・さかな|cá|金魚（きんぎょ）
+車|Xa|しゃ・くるま|xe|電車（でんしゃ）
+電|Điện|でん|điện|電気（でんき）
+駅|Dịch|えき|ga|駅前（えきまえ）
+道|Đạo|どう・みち|đường|北海道（ほっかいどう）
+店|Điếm|てん・みせ|tiệm|店員（てんいん）
+社|Xã|しゃ・やしろ|công ty, đền|会社員（かいしゃいん）
+国|Quốc|こく・くに|nước|中国語（ちゅうごくご）
+口|Khẩu|こう・くち|miệng|人口（じんこう）
+目|Mục|もく・め|mắt|目的（もくてき）
+耳|Nhĩ|じ・みみ|tai|耳鼻科（じびか）
+手|Thủ|しゅ・て|tay|手紙（てがみ）
+足|Túc|そく・あし|chân, đủ|一足（いっそく）
+力|Lực|りょく・ちから|sức|体力（たいりょく）
+名|Danh|めい・な|tên|有名（ゆうめい）`;
+// mẫu~giải thích~ví dụ~dịch[~câu điền~đáp án~sai~sai~sai]
+const MORE_G=`N じゃありません~Phủ định của です (văn viết: ではありません).~私は先生じゃありません。~Tôi không phải giáo viên.
+N でした~Quá khứ của です.~昨日は雨でした。~Hôm qua trời mưa.~昨日は休み＿。~でした~です~ます~ました
+S ですか~Thêm か cuối câu để hỏi.~これは本ですか。~Đây là sách à?
+N も~"cũng".~私も学生です。~Tôi cũng là sinh viên.
+N の N~Nối hai danh từ: sở hữu, thuộc tính.~これは私の傘です。~Đây là ô của tôi.~日本語＿本を買いました。~の~を~に~で
+これ／それ／あれ~Cái này / cái đó / cái kia.~それは何ですか。~Cái đó là gì?
+この／その／あの N~Đứng trước danh từ.~この靴はいくらですか。~Đôi giày này bao nhiêu?
+ここ／そこ／あそこ／どこ~Chỉ địa điểm.~トイレはどこですか。~Nhà vệ sinh ở đâu?
+N（nơi chốn）へ行きます~へ chỉ hướng di chuyển, đọc là "e".~来年、日本へ行きます。~Năm sau tôi đi Nhật.
+N（phương tiện）で~Bằng phương tiện, công cụ.~バスで学校へ行きます。~Đi học bằng xe buýt.
+N（người）と~Cùng với ai.~友達と映画を見ます。~Xem phim với bạn.
+N から N まで~Từ… đến…~九時から五時まで働きます。~Làm từ 9 giờ đến 5 giờ.~銀行は三時＿です。~まで~を~で~へ
+N や N（など）~Liệt kê tiêu biểu, chưa hết.~机の上に本やペンがあります。~Trên bàn có sách, bút…
+N に あげます／もらいます~Cho / nhận.~母に花をあげます。~Tôi tặng mẹ hoa.
+V ません~Phủ định lịch sự.~お酒は飲みません。~Tôi không uống rượu.
+V ました／ませんでした~Quá khứ khẳng định / phủ định.~昨日は勉強しませんでした。~Hôm qua tôi không học.~先週、映画を見＿。~ました~ます~ましょう~ています
+V ませんか~Mời rủ: "… không?"~一緒に昼ご飯を食べませんか。~Ăn trưa cùng không?
+V ましょうか~Đề nghị giúp.~手伝いましょうか。~Để tôi giúp nhé?
+い-adj くないです~Phủ định tính từ đuôi い.~今日は寒くないです。~Hôm nay không lạnh.~この本は高＿です。~くない~じゃない~ではない~ない
+い-adj かったです~Quá khứ tính từ đuôi い.~旅行は楽しかったです。~Chuyến đi đã rất vui.~昨日は暑＿です。~かった~いでした~だった~くて
+な-adj な N~Tính từ đuôi な thêm な trước danh từ.~ここは静かな町です。~Đây là thị trấn yên tĩnh.~京都は有名＿町です。~な~の~に~い
+adj くて／で~Nối các tính từ.~この部屋は広くて明るいです。~Phòng này rộng và sáng.
+N が好きです／上手です~Thích, giỏi cái gì (dùng が).~私は音楽が好きです。~Tôi thích âm nhạc.
+N が欲しいです~Muốn có vật gì.~新しい車が欲しいです。~Tôi muốn có xe mới.
+N が分かります~Hiểu cái gì.~日本語が少し分かります。~Tôi hiểu một chút tiếng Nhật.
+A より B のほうが~B hơn A.~電車よりバスのほうが安いです。~Xe buýt rẻ hơn tàu.~夏より冬の＿が好きです。~ほう~より~こと~もの
+N の中で N が一番~… là nhất trong…~果物の中でりんごが一番好きです。~Trong các loại quả tôi thích táo nhất.
+V に行きます~Đi để làm gì.~デパートへ靴を買いに行きます。~Đi trung tâm thương mại mua giày.~図書館へ本を借り＿行きます。~に~で~を~と
+V ています（đang）~Hành động đang diễn ra.~今、料理を作っています。~Tôi đang nấu ăn.
+V ています（trạng thái）~Trạng thái, thói quen, nghề nghiệp.~兄は東京に住んでいます。~Anh tôi sống ở Tokyo.
+V てから~Sau khi làm A thì làm B.~手を洗ってから食べます。~Rửa tay rồi mới ăn.
+V て、V て~Nối các hành động theo thứ tự.~朝起きて、顔を洗います。~Sáng dậy rồi rửa mặt.
+V てはいけません~Cấm: không được.~ここでたばこを吸ってはいけません。~Không được hút thuốc ở đây.
+V ないでください~Xin đừng.~写真を撮らないでください。~Xin đừng chụp ảnh.~ここに車を止め＿ください。~ないで~なくて~ないと~ず
+V なくてもいいです~Không cần làm.~明日は来なくてもいいです。~Mai không đến cũng được.
+V ないといけません~Phải làm (văn nói).~もう帰らないといけません。~Tôi phải về rồi.
+V る前に~Trước khi.~寝る前に歯を磨きます。~Đánh răng trước khi ngủ.
+V た後で~Sau khi.~仕事の後で、飲みに行きます。~Sau giờ làm đi uống.
+V たり V たりします~Liệt kê vài hành động.~日曜日は掃除したり、洗濯したりします。~Chủ nhật tôi dọn dẹp, giặt giũ…
+V ことができます~Có thể làm.~私は漢字を読むことができます。~Tôi đọc được chữ Hán.
+趣味は V ことです~Sở thích là…~趣味は写真を撮ることです。~Sở thích của tôi là chụp ảnh.
+V たほうがいい~Nên làm.~薬を飲んだほうがいいですよ。~Bạn nên uống thuốc.
+〜でしょう~Có lẽ.~明日は雨でしょう。~Mai có lẽ mưa.
+〜と思います~Tôi nghĩ rằng.~彼は来ると思います。~Tôi nghĩ anh ấy sẽ đến.
+〜と言います~Nói rằng.~食べる前に「いただきます」と言います。~Trước khi ăn nói "itadakimasu".
+〜とき~Khi.~暇なとき、本を読みます。~Lúc rảnh tôi đọc sách.
+〜から（lý do）~Vì.~暑いから、窓を開けます。~Vì nóng nên mở cửa sổ.
+〜が、〜~Nhưng.~日本語は難しいですが、面白いです。~Tiếng Nhật khó nhưng thú vị.
+〜くなります／になります~Trở nên.~だんだん暖かくなります。~Trời ấm dần.
+もう〜ました／まだ〜ていません~Đã rồi / vẫn chưa.~宿題はまだ終わっていません。~Bài tập chưa xong.`;
+(()=>{
+ const merge=(old,add)=>{const seen=new Set(old.trim().split('\n').map(l=>l.split('|')[0]));return old+'\n'+add.filter(l=>{const k=l.split('|')[0];if(seen.has(k))return false;seen.add(k);return true}).join('\n')};
+ VOCAB.N5=merge(VOCAB.N5,MORE_V.trim().split(/[;\n]/).map(e=>{const[a,m]=e.split('=');const[w,r]=a.split('|');return[w,r||w,m].join('|')}));
+ KANJI.N5=merge(KANJI.N5,MORE_K.split('\n'));
+ GRAMMAR.N5+='\n'+MORE_G;
+})();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rows=(t,sep)=>t.trim().split('\n').map(l=>l.split(sep));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='nihongo-michi-v1';
+const fresh=()=>({lv:'N5',known:{},best:{},days:[],day:1,dayBest:{}});
+let S=fresh();
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+S.lv='N5';S.dayBest=S.dayBest||{};S.day=S.day||1;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+function studied(){if(!S.days.includes(today()))S.days.push(today());save()}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ja'));if(v)u.voice=v;speechSynthesis.speak(u)}
+const spk=t=>`<button class="spk" data-say="${esc(t)}" aria-label="Nghe phát âm">Nghe</button>`;
+
+// KANA
+const R=['a i u e o','ka ki ku ke ko','sa shi su se so','ta chi tsu te to','na ni nu ne no','ha hi fu he ho','ma mi mu me mo','ya - yu - yo','ra ri ru re ro','wa - - - wo','n - - - -'];
+const H=['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や－ゆ－よ','らりるれろ','わ－－－を','ん－－－－'];
+const DR=['ga gi gu ge go','za ji zu ze zo','da ji zu de do','ba bi bu be bo','pa pi pu pe po'];
+const DH=['がぎぐげご','ざじずぜぞ','だぢづでど','ばびぶべぼ','ぱぴぷぺぽ'];
+const YB='き し ち に ひ み り ぎ じ び ぴ'.split(' '),YR='ky sh ch ny hy my ry gy j by py'.split(' ');
+const kata=s=>s.replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+let kmode='h',kq=null;
+function kanaCells(h,r){return h.flatMap((row,i)=>[...row].map((c,j)=>[c,r[i].split(' ')[j]]))}
+function grid(cells){return `<div class="genko">${cells.map(([c,r])=>{if(c==='－')return '<span class="cell empty"></span>';const k=kmode==='k'?kata(c):c;return `<button class="cell" data-say="${k}"><b lang="ja">${k}</b><small>${r}</small></button>`}).join('')}</div>`}
+function allKana(){return kanaCells(H,R).concat(kanaCells(DH,DR)).filter(c=>c[0]!=='－')}
+function newKq(){const p=allKana(),a=p[Math.random()*p.length|0];const o=new Set([a[1]]);while(o.size<4)o.add(p[Math.random()*p.length|0][1]);kq={c:kmode==='k'?kata(a[0]):a[0],a:a[1],o:shuffle([...o]),pick:null}}
+function vKana(){
+ if(!kq)newKq();
+ const yo=YB.flatMap((b,i)=>['ゃ','ゅ','ょ'].map((y,j)=>[b+y,YR[i]+['a','u','o'][j]]));
+ return `<h2>Bảng chữ cái</h2><p class="lead">Chạm vào một ô để nghe cách đọc. Học Hiragana trước, sau đó đến Katakana.</p>
+ <div class="seg"><button data-km="h" aria-pressed="${kmode==='h'}">Hiragana ひらがな</button><button data-km="k" aria-pressed="${kmode==='k'}">Katakana カタカナ</button></div>
+ <div class="panel quiz"><div class="big" lang="ja">${kq.c}</div><div><p>Chữ này đọc là gì?</p><div class="opts">${kq.o.map(o=>`<button data-ka="${o}" class="${kq.pick?(o===kq.a?'ok':o===kq.pick?'no':''):''}" ${kq.pick?'disabled':''}>${o}</button>`).join('')}</div>${kq.pick?`<p role="status">${kq.pick===kq.a?'Đúng rồi.':'Chưa đúng, đáp án là “'+kq.a+'”.'} <button class="link" data-act="kn">Chữ tiếp theo</button></p>`:''}</div></div>
+ <h3>Âm cơ bản</h3>${grid(kanaCells(H,R))}<h3>Âm đục và bán đục</h3>${grid(kanaCells(DH,DR))}<h3>Âm ghép</h3><div class="yoon">${grid(yo)}</div>`}
+
+// HOME
+const items=(l,t)=>rows(t==='v'?VOCAB[l]:KANJI[l],'|');
+const kid=(l,t,x)=>l+t+x[0];
+const count=(l,t)=>items(l,t).filter(x=>(S.known[kid(l,t,x)]||0)>=3).length;
+function pct(l){const n=items(l,'v').length+items(l,'k').length;return Math.round((count(l,'v')+count(l,'k'))/n*100)}
+function streak(){let n=0,d=new Date();if(!S.days.includes(today()))d.setDate(d.getDate()-1);while(S.days.includes(d.toLocaleDateString('en-CA'))){n++;d.setDate(d.getDate()-1)}return n}
+const PER=20;
+const allV=()=>items('N5','v');
+const nDays=()=>Math.ceil(allV().length/PER);
+const dayWords=n=>allV().slice((n-1)*PER,n*PER);
+const learned=n=>dayWords(n).filter(x=>(S.known[kid('N5','v',x)]||0)>=3).length;
+const part=(a,n)=>a.slice(Math.floor((n-1)*a.length/nDays()),Math.floor(n*a.length/nDays()));
+const dayKanji=n=>part(items('N5','k'),n);
+const dayGram=n=>part(GRAMMAR.N5.trim().split('\n'),n);
+const passed=n=>(S.dayBest[n]||0)>=80;
+function vHome(){const n=S.day,w=dayWords(n),all=Array.from({length:nDays()},(_,i)=>i+1);
+ return `<h2>Học N5 theo ngày</h2><p class="lead">${allV().length} từ, ${items('N5','k').length} kanji và ${GRAMMAR.N5.trim().split('\n').length} mẫu ngữ pháp chia thành ${nDays()} ngày. Chọn ngày, học, rồi làm bài kiểm tra của ngày đó. Chưa biết kana thì học <a href="#bang-chu">Bảng chữ</a> trước.</p>
+ <p class="stat">Đã đạt <b>${all.filter(passed).length}/${nDays()}</b> ngày · Chuỗi ngày học liên tiếp: <b>${streak()}</b></p>
+ <div class="days">${all.map(d=>`<button data-day="${d}" aria-pressed="${d===n}" class="${passed(d)?'ok':''}" aria-label="Ngày ${d}${passed(d)?', đã đạt':''}">${d}${passed(d)?' ✓':''}</button>`).join('')}</div>
+ <section class="panel"><h3>Ngày ${n} · ${w.length} từ · ${dayKanji(n).length} kanji · ${dayGram(n).length} ngữ pháp</h3><p class="muted">Đã thuộc ${learned(n)}/${w.length} từ · Điểm kiểm tra cao nhất: ${S.dayBest[n]!=null?S.dayBest[n]+'%':'chưa làm'}</p>
+ <div class="row"><button class="go" data-act="learn">Học thẻ từ</button><a href="#kanji">Học kanji</a><a href="#ngu-phap">Học ngữ pháp</a><button data-act="daytest">Kiểm tra ngày ${n}</button></div>
+ <h3>Từ vựng</h3><div class="scroll"><table>${w.map(x=>`<tr><td lang="ja" class="jp">${esc(x[0])}</td><td lang="ja">${esc(x[1])}</td><td>${esc(x[2])}</td><td>${spk(x[1])}</td></tr>`).join('')}</table></div><h3>Kanji</h3><div class="scroll"><table>${dayKanji(n).map(x=>`<tr><td lang="ja" class="jp">${x[0]}</td><td>${esc(x[1])}</td><td lang="ja">${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join('')}</table></div><h3>Ngữ pháp</h3>${dayGram(n).map(r=>{const[p,e,ex,vi]=r.split('~');return `<p><b lang="ja">${esc(p)}</b><br>${esc(e)}<br><span lang="ja">${esc(ex)}</span> <span class="muted">${esc(vi)}</span></p>`}).join('')}</section>
+ <p class="muted">Ngày có dấu ✓ là đã đạt từ 80% bài kiểm tra. <button class="link" data-act="reset">${confirmReset?'Bấm lần nữa để xóa hết tiến độ':'Xóa tiến độ'}</button></p>`}
+let confirmReset=false;
+
+// FLASHCARDS
+let deck={key:'',cur:null,flip:false,last:null};
+const scope=t=>t==='v'?dayWords(S.day):dayKanji(S.day);
+const stepper=()=>`<div class="row"><button data-step="-1" ${S.day<=1?'disabled':''}>Ngày trước</button><button data-step="1" ${S.day>=nDays()?'disabled':''}>Ngày sau</button></div>`;
+function pickCard(t){const l=S.lv,all=scope(t);let pool=all.filter(x=>(S.known[kid(l,t,x)]||0)<3);if(!pool.length)pool=all;const min=Math.min(...pool.map(x=>S.known[kid(l,t,x)]||0));let c=pool.filter(x=>(S.known[kid(l,t,x)]||0)===min&&x[0]!==deck.last);if(!c.length)c=pool.filter(x=>x[0]!==deck.last);if(!c.length)c=pool;deck.cur=c[Math.random()*c.length|0];deck.flip=false}
+function vCards(t){
+ const l=S.lv;const key=l+t+S.day;if(deck.key!==key){deck={key,last:null};pickCard(t)}
+ const x=deck.cur,all=scope(t),k=t==='k';
+ const back=k?`<p class="mean">${esc(x[1])} · ${esc(x[3])}</p><p lang="ja">${esc(x[2])}</p><p lang="ja">Ví dụ: ${esc(x[4])}</p>`:`<p lang="ja" class="read">${esc(x[1])}</p><p class="mean">${esc(x[2])}</p>`;
+ return `<h2>${k?'Kanji':'Từ vựng'} ngày ${S.day}</h2>${stepper()}
+ <p class="lead">Lật thẻ, rồi tự chấm. Thẻ được tính là thuộc sau 3 lần bạn bấm “Nhớ”. Đã thuộc ${all.filter(y=>(S.known[kid(l,t,y)]||0)>=3).length}/${all.length}.</p>
+ <div class="card"><button class="face" data-act="flip"><span class="front ${k?'k':''}" lang="ja">${esc(x[0])}</span>${deck.flip?back:'<span class="muted">Chạm để xem nghĩa</span>'}</button></div>
+ <div class="row">${spk(k?x[4].split('（')[0]:x[1])}<button data-grade="0">Chưa nhớ</button><button class="go" data-grade="1">Nhớ</button></div>
+ <details ${listOpen?'open':''} id="lst"><summary>Xem cả danh sách (${all.length})</summary><div class="scroll"><table>${all.map(y=>`<tr><td lang="ja" class="jp">${esc(y[0])}</td>${k?`<td>${esc(y[1])}</td><td lang="ja">${esc(y[2])}</td><td>${esc(y[3])}</td>`:`<td lang="ja">${esc(y[1])}</td><td>${esc(y[2])}</td>`}<td>${(S.known[kid(l,t,y)]||0)>=3?'đã thuộc':''}</td></tr>`).join('')}</table></div></details>`}
+let listOpen=false;
+
+function vGram(){return `<h2>Ngữ pháp ngày ${S.day}</h2>${stepper()}<p class="lead">Mỗi mẫu có giải thích và một câu ví dụ.</p><div class="list">${dayGram(S.day).map(l=>{const[p,e,ex,vi]=l.split('~');return `<article class="panel"><h3 lang="ja">${esc(p)}</h3><p>${esc(e)}</p><p lang="ja" class="ex">${esc(ex)} ${spk(ex)}</p><p class="muted">${esc(vi)}</p></article>`}).join('')}</div>`}
+
+let rd={};
+function vRead(){return `<h2>Đọc hiểu ${S.lv}</h2><p class="lead">Đọc đoạn văn, trả lời câu hỏi, sau đó mới mở bản dịch.</p>${READ[S.lv].map(([t,p,vi,q,o],i)=>{const k=S.lv+i;rd[k]=rd[k]||{o:shuffle(o),pick:null};const s=rd[k];return `<article class="panel"><h3 lang="ja">${t}</h3><p lang="ja" class="passage">${p}</p>${spk(p)}<p lang="ja"><b>${q}</b></p><div class="opts col" lang="ja">${s.o.map(c=>`<button data-rd="${k}" data-v="${c}" class="${s.pick?(c===o[0]?'ok':c===s.pick?'no':''):''}">${c}</button>`).join('')}</div><details><summary>Bản dịch</summary><p>${esc(vi)}</p></details></article>`}).join('')}`}
+
+// TEST
+let T=null;
+function makeTest(){
+ const l=S.lv,v=items(l,'v'),k=items(l,'k');
+ const opts=(a,pool)=>shuffle([a,...shuffle([...new Set(pool)].filter(x=>x!==a)).slice(0,3)]);
+ const q=[];
+ shuffle(v).slice(0,10).forEach(x=>q.push({h:'Từ này nghĩa là gì?',s:x[0],a:x[2],o:opts(x[2],v.map(y=>y[2]))}));
+ shuffle(k).slice(0,5).forEach(x=>q.push({h:'Âm Hán Việt của chữ này?',s:x[0],a:x[1],o:opts(x[1],k.map(y=>y[1]))}));
+ shuffle(GRAMMAR[l].trim().split('\n').filter(r=>r.split('~').length>4)).slice(0,5).forEach(r=>{const p=r.split('~');q.push({h:'Chọn đáp án điền vào chỗ trống',s:p[4],a:p[5],o:shuffle(p.slice(5,9)),long:1})});
+ T={lv:l,q:shuffle(q),i:0,score:0,pick:null,wrong:[]}}
+function makeDayTest(){
+ const pool=allV().map(y=>y[2]);
+ T={lv:'N5',day:S.day,i:0,score:0,pick:null,wrong:[],q:shuffle(dayWords(S.day)).map(x=>({h:'Từ này nghĩa là gì?',s:x[0],a:x[2],o:shuffle([x[2],...shuffle([...new Set(pool)].filter(m=>m!==x[2])).slice(0,3)])})).concat(dayExtra(S.day))}}
+function dayExtra(n){
+ const hv=items('N5','k').map(y=>y[1]);
+ return dayKanji(n).map(x=>({h:'Âm Hán Việt của chữ này?',s:x[0],a:x[1],o:shuffle([x[1],...shuffle([...new Set(hv)].filter(m=>m!==x[1])).slice(0,3)])})).concat(dayGram(n).map(r=>r.split('~')).filter(p=>p.length>4).map(p=>({h:'Chọn đáp án điền vào chỗ trống',s:p[4],a:p[5],o:shuffle(p.slice(5,9)),long:1})))}
+function vTest(){
+ const name=T&&T.day?'ngày '+T.day:'tổng hợp N5';
+ if(!T||T.lv!==S.lv)return `<h2>Kiểm tra ${S.lv}</h2><p class="lead">20 câu gồm từ vựng, kanji và ngữ pháp. Đạt từ 80% để nhận dấu 合格.</p><button class="go" data-act="start">Bắt đầu làm bài</button>`;
+ if(T.i>=T.q.length){const p=Math.round(T.score/T.q.length*100);return `<h2>Kết quả ${name}</h2><p class="score">${T.score}/${T.q.length} <small>(${p}%)</small></p><p>${p>=80?'Bạn đạt rồi.':'Ôn lại các câu sai rồi làm lại nhé.'}</p>${T.wrong.length?`<h3>Câu cần ôn</h3><ul>${T.wrong.map(w=>`<li><span lang="ja">${esc(w.s)}</span> → <b>${esc(w.a)}</b></li>`).join('')}</ul>`:''}<div class="row">${T.day?'<button class="go" data-act="daytest">Làm lại ngày này</button><a href="#theo-ngay">Chọn ngày khác</a>':''}<button data-act="start">Bài tổng hợp mới</button></div>`}
+ const q=T.q[T.i];
+ return `<h2>Kiểm tra ${name}</h2><p class="muted">Câu ${T.i+1}/${T.q.length}</p><div class="panel"><p>${q.h}</p><div class="${q.long?'sent':'big'}" lang="ja">${esc(q.s)}</div><div class="opts col">${q.o.map(o=>`<button data-t="${esc(o)}" class="${T.pick?(o===q.a?'ok':o===T.pick?'no':''):''}" ${T.pick?'disabled':''}>${esc(o)}</button>`).join('')}</div>${T.pick?`<p role="status">${T.pick===q.a?'Đúng.':'Sai. Đáp án: '+esc(q.a)}</p><button class="go" data-act="next">${T.i+1<T.q.length?'Câu tiếp':'Xem kết quả'}</button>`:''}</div>`}
+
+// ROUTER
+const PAGES={'theo-ngay':['Theo ngày',vHome],'bang-chu':['Bảng chữ',vKana],'tu-vung':['Thẻ từ',()=>vCards('v')],'kanji':['Kanji',()=>vCards('k')],'ngu-phap':['Ngữ pháp',vGram],'doc-hieu':['Đọc hiểu',vRead],'kiem-tra':['Kiểm tra',vTest]};
+let page='theo-ngay';
+function render(){
+ const p=PAGES[page];
+ $('#nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" ${k===page?'aria-current="page"':''}>${v[0]}</a>`).join('');
+ $('#main').innerHTML=p[1]();
+}
+function route(){const h=location.hash.slice(1);page=PAGES[h]?h:'theo-ngay';render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.say){say(d.say);return}
+ if(d.day){S.day=+d.day;save()}
+ else if(d.step){S.day+=+d.step;save()}
+ else if(d.act==='learn'){location.hash='tu-vung';return}
+ else if(d.act==='daytest'){makeDayTest();if(page!=='kiem-tra'){location.hash='kiem-tra';return}}
+ else if(d.km){kmode=d.km;newKq()}
+ else if(d.ka){kq.pick=d.ka;studied()}
+ else if(d.grade){const t=page==='kanji'?'k':'v',id=kid(S.lv,t,deck.cur);S.known[id]=d.grade==='1'?Math.min(3,(S.known[id]||0)+1):0;deck.last=deck.cur[0];studied();pickCard(t)}
+ else if(d.rd){rd[d.rd].pick=d.v;studied()}
+ else if(d.t!==undefined){const q=T.q[T.i];T.pick=d.t;if(d.t===q.a)T.score++;else T.wrong.push(q);studied()}
+ else if(d.act==='kn')newKq();
+ else if(d.act==='flip')deck.flip=!deck.flip;
+ else if(d.act==='start')makeTest();
+ else if(d.act==='next'){T.i++;T.pick=null;if(T.i===T.q.length){const p=Math.round(T.score/T.q.length*100);if(T.day)S.dayBest[T.day]=Math.max(S.dayBest[T.day]||0,p);else S.best.N5=Math.max(S.best.N5||0,p);save()}}
+ else if(d.act==='reset'){if(confirmReset){S=fresh();save();deck={key:''};T=null;confirmReset=false}else confirmReset=true}
+ else return;
+ const l=$('#lst');listOpen=!!(l&&l.open);
+ render();
+});
+window.addEventListener('hashchange',route);
+route();
+</script>
+
+</body></html>
